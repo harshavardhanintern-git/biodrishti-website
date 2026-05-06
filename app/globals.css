@@ -1,0 +1,444 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0D1B2A;
+  --color-teal: #0A7C6A;
+  --color-light-teal: #0e9e88;
+  --color-gold: #C9A84C;
+  --color-soft: #F6FAF9;
+  --color-input-gray: #f0f2f4;
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-dm-serif);
+}
+
+:root {
+  color: #0D1B2A;
+  background: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #FFFFFF;
+}
+
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: #0D1B2A;
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: break-word;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(10, 124, 106, 0.18);
+}
+
+.section-anchor {
+  scroll-margin-top: 92px;
+}
+
+.section-flow::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(10, 124, 106, 0.18), transparent);
+  pointer-events: none;
+}
+
+.section-flow::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.22));
+  pointer-events: none;
+  z-index: -1;
+}
+
+.editorial-copy {
+  font-size: 1.0625rem;
+  line-height: 1.82;
+  color: rgba(13, 27, 42, 0.84);
+}
+
+.editorial-copy p + p {
+  margin-top: 1.35rem;
+}
+
+.hero-copy {
+  width: 100%;
+  max-width: min(760px, calc(100vw - 40px));
+}
+
+.hero-copy p {
+  width: 100%;
+  max-width: min(68ch, calc(100vw - 40px));
+}
+
+.scientific-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(13, 27, 42, 0.026) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(13, 27, 42, 0.022) 1px, transparent 1px),
+    linear-gradient(126deg, transparent 12%, rgba(10, 124, 106, 0.085) 42%, transparent 74%),
+    linear-gradient(23deg, transparent 18%, rgba(201, 168, 76, 0.06) 52%, transparent 82%),
+    #ffffff;
+  background-size: 96px 96px, 96px 96px, auto, auto, auto;
+  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+}
+
+.scientific-field::before,
+.scientific-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  filter: blur(36px);
+}
+
+.scientific-field::before {
+  background: linear-gradient(115deg, transparent 20%, rgba(10, 124, 106, 0.12) 46%, transparent 70%);
+}
+
+.scientific-field::after {
+  background: linear-gradient(28deg, transparent 18%, rgba(201, 168, 76, 0.08) 54%, transparent 84%);
+}
+
+.cinematic-logo-stage::before {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border: 1px solid rgba(10, 124, 106, 0.14);
+  border-radius: 999px;
+}
+
+.research-line {
+  fill: none;
+  stroke: rgba(10, 124, 106, 0.34);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 8 14;
+  animation: research-drift 11s ease-in-out infinite alternate;
+}
+
+.research-line-two {
+  stroke: rgba(13, 27, 42, 0.26);
+}
+
+.research-node {
+  fill: #ffffff;
+  stroke: #0A7C6A;
+  stroke-width: 1.5;
+  animation: node-breathe 5.5s ease-in-out infinite;
+}
+
+.student-story-card {
+  position: relative;
+}
+
+.student-story-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(118deg, rgba(14, 158, 136, 0.12), transparent 38%),
+    linear-gradient(32deg, transparent 48%, rgba(201, 168, 76, 0.08));
+  pointer-events: none;
+}
+
+.research-desk {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(132deg, rgba(255, 255, 255, 0.06), transparent 46%);
+  background-size: 58px 58px, 58px 58px, auto;
+}
+
+.paper {
+  position: absolute;
+  width: 178px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.2);
+}
+
+.paper span {
+  display: block;
+  height: 1px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.48), transparent);
+}
+
+.paper-one {
+  left: 14%;
+  top: 24%;
+  transform: rotate(-7deg);
+}
+
+.paper-two {
+  bottom: 19%;
+  right: 14%;
+  transform: rotate(6deg);
+}
+
+.desk-path {
+  position: absolute;
+  inset: 24%;
+  border: 1px solid rgba(14, 158, 136, 0.28);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 999px;
+  transform: rotate(-18deg);
+}
+
+.pathway-step {
+  min-height: 128px;
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.pathway-step:hover {
+  transform: translateY(-3px);
+  border-color: rgba(10, 124, 106, 0.42);
+  box-shadow: 0 18px 36px rgba(13, 27, 42, 0.07);
+}
+
+.pathway-step::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -18px;
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(10, 124, 106, 0.45), transparent);
+}
+
+.pathway-step:last-child::after {
+  display: none;
+}
+
+.pathway-glow {
+  position: absolute;
+  inset: auto 14px 12px 14px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(14, 158, 136, 0.56), transparent);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.pathway-step:hover .pathway-glow {
+  opacity: 1;
+}
+
+.domain-ecosystem {
+  position: relative;
+  overflow: hidden;
+}
+
+.domain-ecosystem::before {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border: 1px solid rgba(10, 124, 106, 0.1);
+  border-radius: 999px;
+  transform: rotate(-8deg);
+}
+
+.domain-network {
+  position: relative;
+  z-index: 1;
+}
+
+.domain-network::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  background:
+    linear-gradient(120deg, transparent 0%, rgba(10, 124, 106, 0.12) 49%, transparent 50%),
+    linear-gradient(36deg, transparent 0%, rgba(13, 27, 42, 0.08) 49%, transparent 50%);
+  opacity: 0.55;
+}
+
+.domain-node {
+  box-shadow: 0 10px 22px rgba(13, 27, 42, 0.04);
+  transition: transform 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+
+.domain-node:hover {
+  transform: translateY(-2px);
+  border-color: rgba(10, 124, 106, 0.42);
+  color: #0D1B2A;
+  box-shadow: 0 14px 28px rgba(13, 27, 42, 0.07);
+}
+
+.institution-section::before {
+  background: linear-gradient(90deg, transparent, rgba(14, 158, 136, 0.22), transparent);
+}
+
+.institution-section {
+  padding-top: 4.25rem;
+  padding-bottom: 4.75rem;
+}
+
+.institution-section > div::before {
+  content: "";
+  position: absolute;
+  inset: 6% 0 auto 38%;
+  height: 34rem;
+  background:
+    linear-gradient(124deg, transparent 12%, rgba(14, 158, 136, 0.09) 46%, transparent 76%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, 96px 96px;
+  filter: blur(12px);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.institution-intro {
+  position: relative;
+  z-index: 1;
+}
+
+.institution-copy {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.institution-copy p + p {
+  margin-top: 1rem;
+}
+
+.institution-connector {
+  position: relative;
+  z-index: 1;
+  height: 1px;
+  max-width: 860px;
+  background: linear-gradient(90deg, rgba(14, 158, 136, 0.54), rgba(255, 255, 255, 0.13), transparent);
+}
+
+.institution-connector::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 158, 136, 0.78);
+  background: #0D1B2A;
+}
+
+.footer-depth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(118deg, rgba(14, 158, 136, 0.12), transparent 42%),
+    linear-gradient(32deg, transparent 48%, rgba(201, 168, 76, 0.07)),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 110px 110px;
+  pointer-events: none;
+}
+
+.footer-depth > * {
+  position: relative;
+}
+
+.focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+}
+
+.focus-ring:focus-visible {
+  outline-color: #0e9e88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes research-drift {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+@keyframes node-breathe {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .pathway-step {
+    min-height: auto;
+  }
+
+  .pathway-step::after {
+    top: auto;
+    bottom: -15px;
+    left: 22px;
+    right: auto;
+    width: 1px;
+    height: 18px;
+    background: linear-gradient(180deg, rgba(10, 124, 106, 0.45), transparent);
+  }
+
+  .scientific-field {
+    background-size: 72px 72px, 72px 72px, auto, auto, auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  .institution-section {
+    padding-top: 3.25rem;
+    padding-bottom: 3.75rem;
+  }
+}
